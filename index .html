@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Happy Mother's Day</title>
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body{
+      height:100vh;
+      background: linear-gradient(135deg,#ffcad4,#ffe5ec,#fff0f3);
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      overflow:hidden;
+    }
+
+    .card{
+      width:350px;
+      background:white;
+      border-radius:30px;
+      padding:25px;
+      text-align:center;
+      box-shadow:0 15px 40px rgba(0,0,0,0.15);
+      animation: float 3s ease-in-out infinite;
+      position:relative;
+    }
+
+    @keyframes float{
+      0%{transform:translateY(0px);}
+      50%{transform:translateY(-10px);}
+      100%{transform:translateY(0px);}
+    }
+
+    .mom-pic{
+      width:180px;
+      height:180px;
+      border-radius:50%;
+      object-fit:cover;
+      border:6px solid #ff8fab;
+      margin-top:10px;
+      box-shadow:0 8px 20px rgba(0,0,0,0.2);
+    }
+
+    h1{
+      margin-top:20px;
+      color:#ff4d6d;
+      font-size:32px;
+    }
+
+    .message{
+      margin-top:15px;
+      font-size:17px;
+      color:#555;
+      line-height:1.7;
+    }
+
+    .heart{
+      position:absolute;
+      color:#ff4d6d;
+      font-size:22px;
+      animation: hearts 6s linear infinite;
+      opacity:0.7;
+    }
+
+    @keyframes hearts{
+      0%{
+        transform:translateY(0) scale(1);
+        opacity:0.8;
+      }
+      100%{
+        transform:translateY(-800px) scale(1.8);
+        opacity:0;
+      }
+    }
+
+    button{
+      margin-top:25px;
+      padding:12px 25px;
+      border:none;
+      border-radius:30px;
+      background:#ff4d6d;
+      color:white;
+      font-size:16px;
+      cursor:pointer;
+      transition:0.3s;
+    }
+
+    button:hover{
+      transform:scale(1.08);
+      background:#e6395f;
+    }
+
+    .hidden-text{
+      margin-top:18px;
+      color:#ff4d6d;
+      font-weight:600;
+      display:none;
+      animation: fade 1s ease;
+    }
+
+    @keyframes fade{
+      from{opacity:0;}
+      to{opacity:1;}
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <img src="https://files.catbox.moe/27caac.jpg" class="mom-pic">
+
+    <h1>Happy Mother's Day 💐</h1>
+
+    <p class="message">
+      Mom, thank you for every sacrifice, every prayer,
+      every hug, and every moment of love you've given me.
+      You are my biggest blessing and I appreciate you more
+      than words can ever explain. ❤️
+    </p>
+
+    <button onclick="showLove()">Click Me</button>
+
+    <div class="hidden-text" id="loveText">
+      I love you forever Mom 🌷
+    </div>
+  </div>
+
+  <script>
+    function showLove(){
+      document.getElementById("loveText").style.display = "block";
+    }
+
+    function createHeart(){
+      const heart = document.createElement("div");
+      heart.classList.add("heart");
+      heart.innerHTML = "❤";
+
+      heart.style.left = Math.random() * window.innerWidth + "px";
+      heart.style.top = window.innerHeight + "px";
+      heart.style.fontSize = (Math.random() * 20 + 15) + "px";
+
+      document.body.appendChild(heart);
+
+      setTimeout(() => {
+        heart.remove();
+      }, 6000);
+    }
+
+    setInterval(createHeart, 300);
+  </script>
+
+</body>
+</html>
